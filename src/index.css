@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --lh-bg-main: #FDF5F6;
+    --lh-bg-card: #ffffff;
+    --lh-bg-elevated: #FAE3E3;
+    --lh-border: #ECCAD1;
+    --lh-text-primary: #261633;
+    --lh-text-secondary: #6A527A;
+    --lh-accent: #E54F6D;
+    --lh-accent-strong: #724E91;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --lh-bg-main: #1D1226;
+    --lh-bg-card: #2B1B38;
+    --lh-bg-elevated: #39244A;
+    --lh-border: #513666;
+    --lh-text-primary: #FDF2F4;
+    --lh-text-secondary: #D6BEDC;
+    --lh-accent: #E54F6D;
+    --lh-accent-strong: #74D3AE;
+  }
+
+  html {
+    font-family: "DM Sans", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--lh-bg-main);
+    color: var(--lh-text-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar for 24-hour forecast strip */
+.lh-scroll-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(229, 79, 109, 0.35) transparent;
+}
+
+.lh-scroll-x::-webkit-scrollbar {
+  height: 6px;
+}
+
+.lh-scroll-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lh-scroll-x::-webkit-scrollbar-thumb {
+  background-color: rgba(229, 79, 109, 0.35);
+  border-radius: 9999px;
+}
+
+/* Weather icon ambient animations (compositor-only: transform & opacity) */
+@keyframes lh-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lh-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(2.5px);
+  }
+}
+
+@keyframes lh-rain-fall {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(4px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes lh-snow-drift {
+  0% {
+    transform: translateY(-2px) translateX(0px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(2px) translateX(1.5px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(5px) translateX(-1px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes lh-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes lh-lightning {
+  0%,
+  86%,
+  100% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.35;
+  }
+  94% {
+    opacity: 1;
+  }
+}
+
+.lh-anim-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lh-spin-slow 24s linear infinite;
+}
+
+.lh-anim-cloud {
+  animation: lh-cloud-drift 5.5s ease-in-out infinite;
+}
+
+.lh-anim-rain-1 {
+  animation: lh-rain-fall 1.3s ease-in-out infinite;
+}
+
+.lh-anim-rain-2 {
+  animation: lh-rain-fall 1.3s ease-in-out 0.4s infinite;
+}
+
+.lh-anim-rain-3 {
+  animation: lh-rain-fall 1.3s ease-in-out 0.8s infinite;
+}
+
+.lh-anim-snow-1 {
+  animation: lh-snow-drift 2.4s ease-in-out infinite;
+}
+
+.lh-anim-snow-2 {
+  animation: lh-snow-drift 2.4s ease-in-out 0.9s infinite;
+}
+
+.lh-anim-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lh-twinkle 3.2s ease-in-out infinite;
+}
+
+.lh-anim-lightning {
+  animation: lh-lightning 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

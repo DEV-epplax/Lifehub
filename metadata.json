@@ -1,0 +1,6 @@
+{
+  "name": "LifeHub",
+  "description": "A clean, modular personal dashboard featuring real-time local weather, forecasts, air quality, and preferences.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
